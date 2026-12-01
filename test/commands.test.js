@@ -1,0 +1,2 @@
+const test=require('node:test'),A=require('node:assert');const{places}=require('../build/js/commands');
+test('playback in the centre, options on the right, never an overlap',()=>{for(const c of [['start','pause','sub','settings'],['start','before','pause','after','sub','audio','chapters','settings'],['start','pause','after','sub','audio','settings']]){const p=places(c);A.equal(p[c.indexOf('pause')],960);A.equal(p.at(-1),1750);for(let i=1;i<p.length;i++)A.ok(p[i]-p[i-1]>=140,c+' '+p);A.ok(p[0]>450)}});

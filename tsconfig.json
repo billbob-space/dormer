@@ -1,0 +1,1 @@
+{ "compilerOptions": { "target": "ES5", "lib": ["ES5", "DOM"], "module": "CommonJS", "outDir": "build/js", "rootDir": "src", "strict": true, "removeComments": true, "noUnusedLocals": true, "noUnusedParameters": true, "noImplicitReturns": true, "noFallthroughCasesInSwitch": true, "types": [] }, "include": ["src"] }

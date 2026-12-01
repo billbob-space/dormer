@@ -1,0 +1,8 @@
+node_modules/
+build/
+packages/
+bench/media/
+local.env
+.DS_Store
+*.wgt
+/node_modules

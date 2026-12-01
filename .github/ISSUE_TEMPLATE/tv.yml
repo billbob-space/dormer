@@ -1,0 +1,43 @@
+name: Report your TV
+description: Does Dormer work on your TV? Failures count too.
+title: "TV: <model>"
+labels: [compatibility]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: "TV model and year"
+      placeholder: "UE40JU6000 (2015)"
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes:
+      label: "Tizen version, Dormer version, Jellyfin version"
+      placeholder: "2.3, 0.4.0, 12.4.0"
+    validations: { required: true }
+  - type: input
+    id: install
+    attributes:
+      label: "How did you install it?"
+      placeholder: "Tizen Studio"
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Installs and starts
+        - label: Sign in
+        - label: Plays a movie without transcoding
+        - label: Seek, pause and resume
+        - label: Subtitles
+        - label: Another audio track
+  - type: textarea
+    id: files
+    attributes:
+      label: "Files tried"
+      description: "Container, video and audio codec for each (File info in the app). No need for titles."
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Anything else"
+      description: "Remove your server's address, names and tokens first."

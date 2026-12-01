@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Dormer · prototype</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100vh;background:#1b1e24;color:#eee9df;font:15px/1.4 -apple-system,"Helvetica Neue",sans-serif;display:flex;gap:16px;padding:16px;overflow:hidden}
+#tv{flex:1;min-width:0;position:relative}#frame{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;background:#000;overflow:hidden;outline:2px solid #3a3f49}
+iframe{width:1920px;height:1080px;border:0;pointer-events:none}#off{display:none;position:absolute;left:0;top:0;width:100%;height:100%;background:#000;color:#999;font-size:40px;text-align:center;padding-top:480px}
+aside{width:270px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+button,select{font:inherit;color:inherit;background:#2b3038;border:1px solid #454c58;border-radius:8px;padding:8px 10px;cursor:pointer;min-height:40px}button:hover{background:#363c47}button:active{background:#e8b45a;color:#111}button:focus-visible{outline:2px solid #e8b45a}
+#pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#pad button{min-height:52px;font-size:17px}.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}h2{font-size:15px;margin:0 0 6px}label{display:flex;gap:8px;align-items:center;padding:4px 0;cursor:pointer}
+#log{font:12px/1.5 Menlo,monospace;color:#b9b4a8;white-space:pre-wrap;height:130px;overflow:auto;background:#12151a;border-radius:8px;padding:8px}p{margin:0;color:#b9b4a8;font-size:13px}
+@media(max-width:800px){body{flex-direction:column;height:auto;overflow:auto}#tv{flex:none;width:100%;height:56vw}aside{width:100%}}
+</style></head><body>
+<div id="tv"><div id="frame"><iframe id="app" title="App" tabindex="-1"></iframe><div id="off">App closed. OK to start it again.</div></div></div>
+<aside>
+<section><h2>Remote</h2><div id="pad"><span></span><button data-t="38">▲</button><span></span><button data-t="37">◀</button><button data-t="13">OK</button><button data-t="39">▶</button><button data-t="10009">Back</button><button data-t="40">▼</button><button data-t="10252">Pause</button><button data-t="412">−60 s</button><button data-t="413">Stop</button><button data-t="417">+60 s</button></div>
+<p style="margin-top:6px">Keyboard: arrows, Enter, Esc (back), Space (pause).</p></section>
+<section><h2>Jump in the video</h2><div class="two"><button data-a="0">Intro</button><button data-a="1095">Credits</button><button data-a="1190">End</button><button id="fail">Failure</button></div></section>
+<section><h2>Conditions</h2>
+<label><input type="checkbox" id="slow"> Slow TV (simulated freezes)</label>
+<label><input type="checkbox" id="refuse"> Video refused by the TV</label>
+<label><input type="checkbox" id="sslow"> Slow server (up to 4 s)</label>
+<label><input type="checkbox" id="down"> Server down</label></section>
+<section><h2>Startup</h2><div class="two"><button data-d="">Restart</button><button data-d="first">First start</button><button data-d="language=fr">In French</button><button id="reset">Clear all</button></div>
+<p style="margin-top:6px">First start: username "a", password "a", or the code, accepted by itself.</p></section>
+<section><h2>What the player receives</h2><div id="log"></div></section>
+</aside>
+<script>
+var app=document.getElementById('app'),frame=document.getElementById('frame'),tv=document.getElementById('tv'),off=document.getElementById('off'),J=document.getElementById('log'),startArgs='',FAKE='http://127.0.0.1:'+(+location.port+1);
+window.tvSettings={};
+window.note=function(t){J.textContent=(new Date().toLocaleTimeString('en')+' '+t+'\n'+J.textContent).slice(0,4000)};
+window.turnOff=function(){off.style.display='block';app.src='about:blank'};
+function launch(d){startArgs=d;off.style.display='none';app.src='/app/?'+d+'&'+Date.now()}
+function fit(){var r=tv.getBoundingClientRect();frame.style.transform='scale('+Math.min(r.width/1920,(r.height||r.width*.5625)/1080)+')'}
+function press(c,type){if(off.style.display==='block'){if(c===13&&type==='keydown')launch(startArgs);return}var d=app.contentDocument;if(!d)return;var e=d.createEvent('Event');e.initEvent(type,true,true);e.keyCode=c;d.dispatchEvent(e)}
+var KEYBOARD={ArrowLeft:37,ArrowUp:38,ArrowRight:39,ArrowDown:40,Enter:13,Escape:10009,Backspace:10009,' ':10252};
+['keydown','keyup'].forEach(function(t){addEventListener(t,function(e){if(e.target.type==='checkbox'&&e.key===' ')return;var c=KEYBOARD[e.key];if(!c||e.metaKey||e.ctrlKey)return;e.preventDefault();press(c,t)})});
+document.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){press(+b.dataset.t,'keydown');press(+b.dataset.t,'keyup');b.blur()}});
+document.querySelectorAll('[data-a]').forEach(function(b){b.onclick=function(){var w=app.contentWindow;if(w.testTV)w.testTV.go(+b.dataset.a);b.blur()}});
+document.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){launch(b.dataset.d);b.blur()}});
+document.getElementById('fail').onclick=function(){app.contentWindow.testTV.fail();this.blur()};
+document.getElementById('reset').onclick=function(){Object.keys(localStorage).forEach(function(k){if(/^dormer\./.test(k))localStorage.removeItem(k)});launch('');this.blur()};
+document.getElementById('slow').onchange=function(){tvSettings.slow=this.checked;this.blur()};
+document.getElementById('refuse').onchange=function(){tvSettings.refuse=this.checked;this.blur()};
+function set(q){fetch(FAKE+'/__set?'+q)}
+document.getElementById('sslow').onchange=function(){set('slow='+(this.checked?4000:0));this.blur()};
+document.getElementById('down').onchange=function(){set('down='+(this.checked?1:0));this.blur()};
+/* Boxes unchecked on load: the fake server starts healthy again. */
+document.querySelectorAll('input').forEach(function(i){i.checked=false});set('slow=0&down=0&refuse=0');
+addEventListener('resize',fit);fit();launch('');
+</script></body></html>

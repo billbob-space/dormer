@@ -1,0 +1,26 @@
+name: Release
+on:
+  push: { tags: ["v*"] }
+permissions: { contents: write }
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: npm test
+      - name: The tag must be the version
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - name: Unsigned package
+        run: |
+          (cd build/app && zip -qr -X ../../Dormer-unsigned.wgt .)
+          sha256sum Dormer-unsigned.wgt > Dormer-unsigned.wgt.sha256
+      - name: Draft release
+        run: |
+          gh release create "$GITHUB_REF_NAME" --draft --prerelease --title "Dormer $GITHUB_REF_NAME" \
+            --notes "See CHANGELOG.md. The package is not signed: see docs/INSTALL.md." \
+            Dormer-unsigned.wgt Dormer-unsigned.wgt.sha256
+        env:
+          GH_TOKEN: ${{ github.token }}
