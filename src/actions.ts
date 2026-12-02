@@ -5,7 +5,7 @@ import { drawing, Icon } from './icons';
 import { textWidth } from './measure';
 import { Row } from './stack';
 
-export interface Action { key: string; text: string; icon: Icon; active?: boolean; act(): void; }
+export interface Action { key: string; text: string; icon: Icon; active?: boolean; danger?: boolean; act(): void; }
 /** Positions of cells of unequal widths, separated by the same gap. */
 function rest(wide: number[], space: number): number[] {
     var x = 0;
@@ -25,6 +25,7 @@ export function actionRow(key: string, l: Action[], x: number, y: number, height
             var a = l[k];
             e.classList.add('action');
             setClass(e, 'active', !!a.active);
+            setClass(e, 'danger', !!a.danger);
             setClass(e, 'wide', !k);
             pos(e, xs[k], 0, wide[k]);
             el('action-i', e).innerHTML = drawing(a.icon);

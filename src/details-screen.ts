@@ -64,6 +64,8 @@ export function detailsScreen(cx: Context, from: Item, fromSeries?: boolean): Sc
         if (p) l.push({ key: 'start', text: T.fromStart, icon: 'start', act: function () { read(j, 0); } });
         l.push({ key: 'favorite', text: T.favorite, icon: u.IsFavorite ? 'filledHeart' : 'heart', active: u.IsFavorite, act: function () { toggle('IsFavorite'); } });
         l.push({ key: 'watched', text: u.Played ? T.markUnwatched : T.markWatched, icon: u.Played ? 'check' : 'circle', active: u.Played, act: function () { toggle('Played'); } });
+        /* A whole show or season: last of the actions, never one key away from an episode. */
+        if (full && series && groupDeletable(it)) l.push({ key: 'remove', text: T.removeDots, icon: 'trash', danger: true, act: removeButton(false).act });
         return l;
     }
     /** Bottom line, away from "Play". */
@@ -257,7 +259,7 @@ export function detailsScreen(cx: Context, from: Item, fromSeries?: boolean): Sc
         if (down.length) l.push(buttonRow('manage', down, XC, 10, 292, series ? 100 : 180));
         if (seasons.length > 1) l.push(buttonRow('seasons', seasons.map(seasonButton), XC, 16, seasons.some(function (s) { return length(s.Name) > 14; }) ? 402 : 240, 110));
         l = l.concat(episodes.map(function (x) { return classicEpisodeRow(cx, x, function () { read(x, resumePoint(x)); }); }));
-        return full ? l.concat(lowerRows(cx, it, similar), removeRow()) : l;
+        return full ? l.concat(lowerRows(cx, it, similar)) : l;
     }
     function rows(): Row[] {
         if (classic) return classicRows();
@@ -267,12 +269,7 @@ export function detailsScreen(cx: Context, from: Item, fromSeries?: boolean): Sc
         if (episodes.length) l.push(episodeRow());
         if (down.length) l.push(linkRow('manage', down, series ? X - 22 : X_RIGHT - 22, series ? 50 : 10, series ? 150 : Y_REST - 870));
         else if (!series) b.height = Y_REST;
-        return full ? l.concat(lowerRows(cx, it, similar, true), removeRow()) : l;
-    }
-    /** A whole show or season: at the very bottom, never one key away from an episode. */
-    function removeRow(): Row[] {
-        if (!series || !groupDeletable(it)) return [];
-        return [classic ? buttonRow('remove', [removeButton(false)], XC, 40, 292, 140) : linkRow('remove', [removeButton(true)], X - 22, 50, 150)];
+        return full ? l.concat(lowerRows(cx, it, similar, true)) : l;
     }
     function show() {
         if (dead) return;

@@ -1,5 +1,5 @@
 /** Drawn icons (no font needed). */
-export type Icon = 'previous' | 'start' | 'play' | 'pause' | 'next' | 'sub' | 'audio' | 'chapters' | 'settings' | 'heart' | 'filledHeart' | 'check' | 'circle';
+export type Icon = 'previous' | 'start' | 'play' | 'pause' | 'next' | 'sub' | 'audio' | 'chapters' | 'settings' | 'heart' | 'filledHeart' | 'check' | 'circle' | 'trash';
 function line(d: string): string { return '<path d="' + d + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'; }
 function filled(d: string): string { return '<path d="' + d + '" fill="currentColor"/>'; }
 function spinner(x: number, y: number, r: number): string { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="currentColor"/>'; }
@@ -15,6 +15,7 @@ var DRAWINGS: { [k in Icon]: string } = {
     heart: line('M12 20S4 15.2 4 9.4A4.4 4.4 0 0 1 12 7a4.400 4.400 0 0 1 8 2.400C20 15.200 12 20 12 20z'),
     filledHeart: filled('M12 20.500S3.500 15.500 3.500 9.400A4.900 4.900 0 0 1 12 6.300a4.900 4.900 0 0 1 8.500 3.100C20.500 15.500 12 20.500 12 20.500z'),
     circle: line('M12 4.500a7.500 7.500 0 1 1 0 15a7.500 7.500 0 0 1 0-15z'),
+    trash: line('M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.5 10.5v6M13.5 10.5v6'),
     check: line('M4.500 12.500l5 5L19.500 7'),
     settings: line('M4 7.5h7.5M18.5 7.5H20M4 16.5h1.5M12.5 16.5H20') + spinner(15, 7.5, 2.6) + spinner(9, 16.5, 2.6)
 };

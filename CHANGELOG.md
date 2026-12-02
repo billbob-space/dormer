@@ -2,7 +2,7 @@
 
 ## 0.4.6
 
-- A whole show or season can be deleted, when your account may delete media: its episodes are counted first, then two confirmations
+- A whole show or season can be deleted, when your account may delete media: "Delete…" next to "Mark watched"; its episodes are counted first, then two confirmations
 
 ## 0.4.5
 
