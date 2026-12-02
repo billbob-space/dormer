@@ -28,6 +28,13 @@ export const FR = {
     eraseFilm: 'Effacé du disque du serveur. Selon le rangement, tout le dossier du film peut partir, bonus et sous-titres compris.',
     eraseEpisode: 'Le fichier de cet épisode sera effacé du disque du serveur.',
     noTrash: 'Il n’y a pas de corbeille.',
+    eraseGroup: 'Les fichiers de tous ses épisodes seront effacés du disque du serveur, et son dossier peut-être aussi, sous-titres et bonus compris.',
+    counting: 'Comptage des épisodes…',
+    countFailed: 'Impossible de compter les épisodes : rien n’a été supprimé.',
+    groupCount: function (seasons: number, episodes: number, total: string) {
+        return (seasons ? seasons + (seasons > 1 ? ' saisons, ' : ' saison, ') : '') + episodes + (episodes > 1 ? ' épisodes, ' : ' épisode, ') + total;
+    },
+    yesRemoveEpisodes: function (n: number) { return 'Oui, supprimer ' + n + (n > 1 ? ' épisodes' : ' épisode'); },
     close: 'Fermer',
     cancel: 'Annuler',
     proceed: 'Continuer…',
@@ -248,6 +255,13 @@ export const EN: Texts = {
     eraseFilm: 'Erased from the server’s disk. Depending on how files are organized, the whole movie folder may go, extras and subtitles included.',
     eraseEpisode: 'This episode’s file will be erased from the server’s disk.',
     noTrash: 'There is no recycle bin.',
+    eraseGroup: 'The files of all its episodes will be erased from the server’s disk, and maybe its folder too, subtitles and extras included.',
+    counting: 'Counting the episodes…',
+    countFailed: 'Could not count the episodes: nothing was deleted.',
+    groupCount: function (seasons: number, episodes: number, total: string) {
+        return (seasons ? seasons + (seasons !== 1 ? ' seasons, ' : ' season, ') : '') + episodes + (episodes !== 1 ? ' episodes, ' : ' episode, ') + total;
+    },
+    yesRemoveEpisodes: function (n: number) { return 'Yes, delete ' + n + (n !== 1 ? ' episodes' : ' episode'); },
     close: 'Close',
     cancel: 'Cancel',
     proceed: 'Continue…',

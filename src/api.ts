@@ -119,6 +119,10 @@ export function createApi(httpRequest: HttpRequest, c: Account, version: string,
         episodes: function (series: string, season: string | undefined, cb: Callback<Item[]>) {
             return list('/Shows/' + series + '/Episodes', { seasonId: season, fields: 'Overview,PrimaryImageAspectRatio' }, cb);
         },
+        /** Everything a deletion of the show or season would erase, with the files. */
+        contents: function (series: string, season: string | undefined, cb: Callback<Item[]>) {
+            return list('/Shows/' + series + '/Episodes', { seasonId: season, fields: 'MediaSources', isMissing: 'false' }, cb);
+        },
         following: function (series: string, episode: string, cb: Callback<Item[]>) {
             return list('/Shows/' + series + '/Episodes', { startItemId: episode, limit: 2, isMissing: 'false' }, cb);
         },

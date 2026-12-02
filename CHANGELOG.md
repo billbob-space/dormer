@@ -1,8 +1,13 @@
 # Changelog
 
-Nothing has been released yet.
+## 0.4.6
 
-## 0.4.5 (unreleased)
+- A whole show or season can be deleted, when your account may delete media: its episodes are counted first, then two confirmations
+
+## 0.4.5
+
+First release.
+
 
 - Movie page: the shade behind the text is back (lost in 0.4.0)
 

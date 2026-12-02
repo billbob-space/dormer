@@ -10,7 +10,7 @@ export interface Item {
     CommunityRating?: number; OfficialRating?: string; Genres?: string[]; SeriesId?: string; SeriesName?: string; SeasonId?: string;
     IndexNumber?: number; ParentIndexNumber?: number; ImageTags?: { [k: string]: string }; BackdropImageTags?: string[];
     ParentBackdropItemId?: string; ParentBackdropImageTags?: string[]; ParentLogoItemId?: string; ParentLogoImageTag?: string;
-    SeriesPrimaryImageTag?: string; UserData?: UserData; CanDelete?: boolean; PartCount?: number; IndexNumberEnd?: number; MediaSources?: Source[];
+    SeriesPrimaryImageTag?: string; UserData?: UserData; CanDelete?: boolean; Path?: string; PartCount?: number; IndexNumberEnd?: number; MediaSources?: Source[];
     People?: Person[]; Studios?: { Name: string }[]; Tags?: string[];
     Chapters?: any; Trickplay?: any;
 }

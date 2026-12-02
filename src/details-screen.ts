@@ -4,7 +4,7 @@ import { Button, decorate, bigImage, loadImage, buttonRow } from './cards';
 import { Context, Screen } from './context';
 import { overviewScreen } from './overview-screen';
 import { fileScreen } from './file-screen';
-import { deletionScreen, deletable } from './deletion-screen';
+import { deletionScreen, deletable, groupDeletable } from './deletion-screen';
 import { afterPaint, setClass, el, pos, detach } from './dom';
 import { LOWER_KEYS, paintInfo, lowerRows } from './details-lower';
 import { decimal, duration, hour, Section, sections, length, episodeName } from './format';
@@ -83,18 +83,19 @@ export function detailsScreen(cx: Context, from: Item, fromSeries?: boolean): Sc
         }
         if (!full || series || !it.MediaSources || !it.MediaSources.length) return l;
         l.push({ key: 'file', bare: bare, text: T.fileInfo, act: function () { cx.open(fileScreen(it)); } });
-        if (deletable(it)) {
-            l.push({
-                key: 'remove', bare: bare, text: T.removeDots, danger: true,
-                act: function () {
-                    cx.open(deletionScreen(cx, it, function () {
-                        cx.close();
-                        cx.close();
-                    }));
-                }
-            });
-        }
+        if (deletable(it)) l.push(removeButton(bare));
         return l;
+    }
+    function removeButton(bare: boolean): Button {
+        return {
+            key: 'remove', bare: bare, text: T.removeDots, danger: true,
+            act: function () {
+                cx.open(deletionScreen(cx, it, function () {
+                    cx.close();
+                    cx.close();
+                }));
+            }
+        };
     }
     function openSeries() {
         var s: Item = { Id: it.SeriesId!, Name: it.SeriesName || it.Name, Type: 'Series' };
@@ -256,7 +257,7 @@ export function detailsScreen(cx: Context, from: Item, fromSeries?: boolean): Sc
         if (down.length) l.push(buttonRow('manage', down, XC, 10, 292, series ? 100 : 180));
         if (seasons.length > 1) l.push(buttonRow('seasons', seasons.map(seasonButton), XC, 16, seasons.some(function (s) { return length(s.Name) > 14; }) ? 402 : 240, 110));
         l = l.concat(episodes.map(function (x) { return classicEpisodeRow(cx, x, function () { read(x, resumePoint(x)); }); }));
-        return full ? l.concat(lowerRows(cx, it, similar)) : l;
+        return full ? l.concat(lowerRows(cx, it, similar), removeRow()) : l;
     }
     function rows(): Row[] {
         if (classic) return classicRows();
@@ -266,7 +267,12 @@ export function detailsScreen(cx: Context, from: Item, fromSeries?: boolean): Sc
         if (episodes.length) l.push(episodeRow());
         if (down.length) l.push(linkRow('manage', down, series ? X - 22 : X_RIGHT - 22, series ? 50 : 10, series ? 150 : Y_REST - 870));
         else if (!series) b.height = Y_REST;
-        return full ? l.concat(lowerRows(cx, it, similar, true)) : l;
+        return full ? l.concat(lowerRows(cx, it, similar, true), removeRow()) : l;
+    }
+    /** A whole show or season: at the very bottom, never one key away from an episode. */
+    function removeRow(): Row[] {
+        if (!series || !groupDeletable(it)) return [];
+        return [classic ? buttonRow('remove', [removeButton(false)], XC, 40, 292, 140) : linkRow('remove', [removeButton(true)], X - 22, 50, 150)];
     }
     function show() {
         if (dead) return;

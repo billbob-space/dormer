@@ -31,7 +31,7 @@ Movies and shows only: no music, photos, books or live TV.
 
 ## Before you install
 
-- **Dormer can delete files from your server.** If your Jellyfin account is allowed to delete media, a movie or episode page shows "Delete…". It asks twice, then the server erases the file for good. Use an account without that permission if you do not want it.
+- **Dormer can delete files from your server.** If your Jellyfin account is allowed to delete media, a movie, episode, show or season page shows "Delete…". It asks twice, then the server erases the files for good. Use an account without that permission if you do not want it.
 - **Pausing closes the stream**, and resuming takes 3 to 5 seconds. The TV's own pause froze it, sometimes for a long time, so Dormer never uses it.
 - The TV connects to the server you type, and nowhere else: no telemetry, no analytics.
 - Over HTTPS, this TV only knows old cipher suites: see [HTTPS](docs/COMPATIBILITY.md#https). Plain HTTP on your local network works.

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."; [ -f local.env ] && . ./local.env; P="${PHANTOM:-phanto
 command -v "$P" >/dev/null || { echo "PhantomJS not found: install it, or set PHANTOM in local.env"; exit 1; }
 [ -f bench/media/p1.jpg ] || sh bench/make-media.sh || exit 1
 node_modules/.bin/tsc -p . || exit 1; port=18800; bad=0
-for e in ${@:-tour playback resume episode season library search rescue quit burst outage doubleok favorites delay watchedshow flaky sort deletion gone details signIn code account series port extreme session french homeoutage bar intro rewind failurebar failureskip neighbors returns reconnecting heros seasons theme letters shift startup down pauseimage}; do port=$((port+1))
+for e in ${@:-tour playback resume episode season library search rescue quit burst outage doubleok favorites delay watchedshow flaky sort deletion gone details signIn code account series port extreme session french homeoutage bar intro rewind failurebar failureskip neighbors returns reconnecting heros seasons theme letters shift startup down pauseimage showdeletion}; do port=$((port+1))
  account='{"token":"x","user":"u"}'; case $e in signIn|code|account|port) account=null;; esac
  node tools/assemble.js build/sim-$e "{\"mode\":\"test\",\"language\":\"en\",\"server\":\"http://127.0.0.1:$port\",\"account\":$account,\"traces\":\"\"}" >/dev/null
  ( [ $e = flaky ] && export FLAKY=0.3; [ $e = extreme ] && export EXTREME=1; export HOST=127.0.0.1; exec node bench/fake-server.js $port "$PWD/build/sim-$e" ) & S=$!; sleep 0.6
