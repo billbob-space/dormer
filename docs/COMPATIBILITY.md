@@ -95,7 +95,7 @@ If that is not acceptable for you, use plain HTTP on your local network only, an
 - A long pause with a real transcoding server (only with the fake one)
 - Third-party installers on Tizen 2.3
 
-Deleting a file was tested once, on a real server, and worked.
+Deleting was tested on a real server and worked: a movie once, and a whole show (0.4.6). With the media folder mounted read-only, the server answers error 500 and nothing is deleted.
 
 ## Add your TV
 
