@@ -13,7 +13,7 @@ npm run build
 
 The app is in `build/app`.
 
-Releases, once there are some, also carry a ready-made `Dormer-unsigned.wgt` (a zip of that folder) with its SHA-256. A TV refuses it as it is: unzip it into `build/app`, then go on with step 2.
+Each [release](../../../releases) also carries a ready-made `Dormer-unsigned.wgt` (a zip of that folder) with its SHA-256. A TV refuses it as it is: unzip it into `build/app`, then go on with step 2.
 
 ## 2. Put the TV in developer mode
 
