@@ -12,6 +12,8 @@ No other model has been tested. Dormer asks for Tizen 2.3 or later and the AVPla
 
 **0.4.0** was installed next to the previous version on 2026-12-01: the identifier `DormerTv01.Dormer` is accepted, and sign-in with Quick Connect, playback, pause and resume, subtitles and switching audio language work, as reported by its user (nothing was timed). The times below come from 0.3.3.
 
+**0.4.6** was installed with Apps2Samsung 3.3.1 (command line, Tizen public certificate) on 2026-12-06, after uninstalling the copy signed with Tizen Studio. Typing the address, Quick Connect, home, a movie page, playback with subtitles, resume at the saved position, pause and resume all worked, against the fake server. Apps2Samsung wrongly reported "Developer mode off" and could not list the TV's apps; the install itself took about 5 s.
+
 ## Servers
 
 | Jellyfin | Result |
