@@ -54,19 +54,23 @@ Beta, tested on one TV. Unofficial: not affiliated with Jellyfin or Samsung.
 
 ## Installation
 
-Samsung does not distribute Dormer: you sign it with your own certificate and send it to the TV yourself.
+Samsung does not distribute Dormer: you send it to the TV yourself, once.
 
 ### Requirements
 
 - A 2015 Samsung TV on Tizen 2.3, in developer mode.
 - A Jellyfin server the TV can reach.
-- [Tizen Studio](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/installing-tv-sdk.html) and an author certificate.
+- A computer on the same network (Windows, macOS or Linux).
 
 ### Steps
 
-1. Download `Dormer-unsigned.wgt` from the [latest release](https://github.com/billbob-space/dormer/releases).
-2. Unzip it into `build/app`.
-3. Sign it and send it to the TV: [docs/INSTALL.md](docs/INSTALL.md).
+The simplest way is [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung), a free installer that makes the certificate and sends the app, without Tizen Studio:
+
+1. Put the TV in developer mode with your computer's address.
+2. In Apps2Samsung, choose a **Tizen** certificate, and add `https://github.com/billbob-space/dormer` to your sources.
+3. Install Dormer.
+
+Details, and the way with Tizen Studio: [docs/INSTALL.md](docs/INSTALL.md).
 
 > [!WARNING]
 > If your Jellyfin account is allowed to delete media, Dormer shows "Delete…" on movie, episode, show and season pages. It asks twice, then the server erases the files for good. Use an account without that permission if you do not want it.
