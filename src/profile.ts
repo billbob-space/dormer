@@ -1,5 +1,7 @@
 /** Device profile measured on a 2015 TV (UE40JU6000), 28 and 29 November 2026. See docs/COMPATIBILITY.md. */
 var AUDIO = 'aac,mp3,ac3,eac3,mp2,pcm_s16le,pcm_s24le,aac_latm,flac,vorbis,dts';
+/** Video ranges the TV shows correctly. Dolby Vision only with an SDR, HDR10 or HLG base layer. */
+var VIDEO_RANGES = 'SDR|HDR10|HDR10Plus|HLG|DOVIWithSDR|DOVIWithHDR10|DOVIWithHLG';
 function cond(c: string, p: string, v: string) { return { Condition: c, Property: p, Value: v, IsRequired: false }; }
 function sub(f: string, m: string) { return { Format: f, Method: m }; }
 export var profile = {
@@ -25,7 +27,10 @@ export var profile = {
         {
             Type: 'Video', Codec: 'hevc', Conditions: [
                 cond('NotEquals', 'IsAnamorphic', 'true'), cond('EqualsAny', 'VideoProfile', 'main|main 10'),
-                cond('LessThanEqual', 'VideoLevel', '153')
+                cond('LessThanEqual', 'VideoLevel', '153'),
+                // No Dolby Vision on this TV: only ranges whose base layer it can show. Plain 'DOVI' (profile 5,
+                // IPT-PQ-c2, no fallback) is left out, so the server tone-maps it instead of sending purple and green.
+                cond('EqualsAny', 'VideoRangeType', VIDEO_RANGES)
             ]
         },
         { Type: 'VideoAudio', Conditions: [cond('LessThanEqual', 'AudioChannels', '8')] }

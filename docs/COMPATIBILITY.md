@@ -71,6 +71,7 @@ What [src/profile.ts](../src/profile.ts) announces. A line here is not proof.
 
 - Containers: mkv, webm, mp4, m4v, mov, ts, m2ts, avi
 - Video: H.264 (8-bit, up to level 5.1), HEVC (Main and Main 10, up to level 5.1), MPEG-2, VC-1, MPEG-4, MS-MPEG4 v3, VP8
+- HEVC ranges: SDR, HDR10, HDR10+, HLG, and Dolby Vision only with one of those as base layer. Dolby Vision profile 5 has no such layer: the TV shows it purple and green, so the server transcodes it
 - Audio: AAC, MP3, AC3, E-AC3, MP2, PCM, FLAC, Vorbis, DTS
 - Subtitles: SRT, VTT, ASS and SSA shown by Dormer as plain text; PGS, DVD and DVB burned in by the server
 - Anything else: the server transcodes to HLS
