@@ -1,6 +1,6 @@
 {
   "name": "dormer",
-  "version": "0.4.6",
+  "version": "0.4.7",
   "description": "A Jellyfin client for old Samsung TVs (2015, Tizen 2.3)",
   "private": true,
   "scripts": {

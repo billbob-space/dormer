@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.7
 
 - Install guide: Apps2Samsung, without Tizen Studio, tested on the UE40JU6000
 - Dolby Vision profile 5 (no fallback layer) is transcoded by the server instead of shown purple and green
